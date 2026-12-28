@@ -50,11 +50,17 @@ public static class CharacterAfflictionsDetour
             case CharacterAfflictions.STATUSTYPE.Hot:
                 vibrationTime = 0.2f;
                 break;
+            case CharacterAfflictions.STATUSTYPE.Spores:
+                vibrationTime = 0.2f;
+                break;
+            case CharacterAfflictions.STATUSTYPE.Drowsy:
+                vibrationTime = 0.2f;
+                break;
             default:
                 return;
         }
         
-        Plugin.Log.LogInfo($"Vibrating devices with {amount} intensity for {vibrationTime} seconds");
+        Plugin.Log.LogInfo($"Vibrating devices with {amount} intensity for {vibrationTime} seconds. Reason: {statusType}");
         Plugin.DeviceManager.VibrateConnectedDevicesWithDuration(amount, vibrationTime);
     }
 }
