@@ -15,8 +15,10 @@ public static class CharacterDetour
         if (Plugin.Settings.JumpingVibrationEnabled.Value) On.Character.UseStamina.Prefix(Prefix_UseStamina);
     }
 
-    private static void Prefix_UseStamina(Character self, ref float usage, ref bool useBonusStamina)
+    private static void Prefix_UseStamina(Character self, ref float usage, ref bool useBonusStamina, ref bool ignoreAscents)
     {
+        if (self != Character.localCharacter) return;
+
         if (usage >= 0.15)
         {
             Plugin.DeviceManager.VibrateConnectedDevicesWithDuration(Plugin.Settings.JumpingVibrationIntensityHuge.Value, 0.2f);
@@ -29,8 +31,8 @@ public static class CharacterDetour
     
     private static void Prefix_Update_SprintVibration(Character self)
     {
-        if (!self.player.view.IsMine) return;
-        
+        if (self != Character.localCharacter) return;
+
         _isCurrentlySprinting = self.data.isSprinting;
 
         switch (_wasSprinting)
